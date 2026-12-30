@@ -10,7 +10,7 @@
  *
  * Add functionality as needed.
  */
-
+console.log("JavaScript loaded!");
 
 // Get HTML elements
 
