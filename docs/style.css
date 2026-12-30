@@ -129,7 +129,7 @@ canvas {
     display: block;             /* Place on a separate line */
     width: 100%;                /* Adapt to container width */
     height: auto;               /* Preserve aspect ratio */
-    background: white;          /* Set graph background */
+    background: var(--background); /* Match the page background */
     border: 1px solid var(--border); /* Add thin border */
     box-sizing: border-box;     /* Include border in width */
     margin: 20px 0;             /* Add vertical spacing */
