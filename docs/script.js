@@ -15,6 +15,8 @@
 
 const fileInput = document.getElementById("file-input");       // Audio file selector
 const audioPlayer = document.getElementById("audio-player");   // Audio player
+const extractButton = document.getElementById("extract-button"); // Extract button
+const extractStatus = document.getElementById("extract-status"); // Status text
 const canvas = document.getElementById("control-signal");      // Signal canvas
 const ctx = canvas.getContext("2d");                           // 2D drawing context
 
@@ -22,7 +24,7 @@ const ctx = canvas.getContext("2d");                           // 2D drawing con
 // Global variables
 
 let audioURL = null;          // Temporary URL for the audio file
-const numSamples = 1000;      // Number of control signal samples
+let selectedFile = null;      // Currently loaded audio file
 
 
 // Load the selected audio file
@@ -37,39 +39,61 @@ function loadAudio(event) {                                    // Handle file-in
         URL.revokeObjectURL(audioURL);        // Release the previous URL
     }
 
+    selectedFile = file;                      // Remember the file for extraction
     audioURL = URL.createObjectURL(file);     // Create a temporary local URL
 
     audioPlayer.src = audioURL;               // Assign the file to the player
 
     audioPlayer.load();                       // Load the audio and metadata
 
+    extractStatus.textContent = "File loaded. Press Extract control signal."; // Update status
+
+    drawSignal([]);                           // Clear the previous control signal
+
 }
 
 
 
-// Generate one period of a sine wave
+// Send the loaded file to the backend and draw the returned control signal
 
-function generateSineWave(numSamples) {                        // Build a placeholder signal
+async function extractControlSignal() {                        // Handle extract-button clicks
 
-    const signal = [];                         // Initialize an empty array
-
-    for (let i = 0; i < numSamples; i++) {      // Iterate over all samples
-
-        const t = i / (numSamples - 1);        // Normalize time to [0, 1]
-
-        const value = Math.sin(2 * Math.PI * t); // Calculate sine amplitude
-
-        signal.push(value);                    // Append value to the array
-
+    if (!selectedFile) {                      // Require a loaded file
+        extractStatus.textContent = "Load an audio file first."; // Explain the missing file
+        return;                               // Stop if no file is loaded
     }
 
-    return signal;                             // Return the control signal
+    extractButton.disabled = true;            // Prevent repeated clicks during extraction
+    extractStatus.textContent = "Extracting control signal..."; // Show progress
+
+    const formData = new FormData();          // Create a multipart upload body
+    formData.append("file", selectedFile);    // Attach the loaded audio file
+
+    try {
+        const response = await fetch("/extract", { // Call the backend extraction endpoint
+            method: "POST",                   // Upload the file with POST
+            body: formData,                   // Send the multipart file data
+        });
+
+        const data = await response.json();   // Read the JSON response
+
+        if (!response.ok) {                   // Handle backend errors
+            throw new Error(data.detail || "Extraction failed."); // Use the backend error message
+        }
+
+        drawSignal(data.control);             // Plot the returned control signal
+        extractStatus.textContent = "Control signal extracted."; // Show success
+    } catch (error) {                         // Handle network or extraction errors
+        extractStatus.textContent = error.message; // Show the error message
+    } finally {
+        extractButton.disabled = false;       // Re-enable the extract button
+    }
 
 }
 
 
 
-// Draw a control signal with values in [-1, 1]
+// Draw a control signal with values in [0, 1]
 
 function drawSignal(signal) {                                  // Plot a signal on the canvas
 
@@ -80,14 +104,19 @@ function drawSignal(signal) {                                  // Plot a signal 
     ctx.clearRect(0, 0, width, height);          // Clear previous drawing
 
 
-    // Draw horizontal zero line
+    // Draw horizontal baseline
 
     ctx.beginPath();                            // Start a new path
     ctx.strokeStyle = "#cccccc";                // Set axis color
     ctx.lineWidth = 1;                          // Set axis thickness
-    ctx.moveTo(0, height / 2);                  // Start at the left edge
-    ctx.lineTo(width, height / 2);              // Draw to the right edge
+    ctx.moveTo(0, height - padding);            // Start at the lower-left plot edge
+    ctx.lineTo(width, height - padding);        // Draw to the lower-right plot edge
     ctx.stroke();                               // Render the axis
+
+
+    if (!signal.length) {                       // Stop if there is no signal to draw
+        return;                                 // Leave the empty canvas visible
+    }
 
 
     // Draw control signal
@@ -96,24 +125,30 @@ function drawSignal(signal) {                                  // Plot a signal 
     ctx.strokeStyle = "#536b60";                // Set signal color
     ctx.lineWidth = 3;                          // Set signal thickness
 
+    let drawing = false;                        // Track whether a line is currently open
+
     for (let i = 0; i < signal.length; i++) {   // Iterate over signal values
 
-        const t = i / (signal.length - 1);      // Normalize sample position
+        const value = signal[i];                // Read the current control value
+
+        if (value === null || Number.isNaN(value)) { // Skip missing values
+            drawing = false;                    // Break the line at gaps
+            continue;                           // Move to the next sample
+        }
+
+        const t = signal.length === 1 ? 0 : i / (signal.length - 1); // Normalize sample position
 
         const x = t * width;                    // Map time to x-coordinate
 
-        const y = height / 2                    // Start at vertical center
-                - signal[i]                     // Invert the signal vertically
-                * (height / 2 - padding);      // Scale amplitude to pixels
+        const y = height - padding              // Start at the bottom padding
+                - value                         // Move upward with the control value
+                * (height - 2 * padding);       // Scale [0, 1] into the plot area
 
-        if (i === 0) {                          // Handle the first sample
-
+        if (!drawing) {                         // Start a new segment after a gap
             ctx.moveTo(x, y);                   // Set the starting point
-
-        } else {                                // Handle remaining samples
-
+            drawing = true;                     // Mark the line as open
+        } else {                                // Continue an existing segment
             ctx.lineTo(x, y);                   // Connect to the next point
-
         }
 
     }
@@ -126,10 +161,9 @@ function drawSignal(signal) {                                  // Plot a signal 
 // Register event listeners
 
 fileInput.addEventListener("change", loadAudio); // Load selected audio file
+extractButton.addEventListener("click", extractControlSignal); // Extract the control signal
 
 
 // Initialize control signal
 
-const controlSignal = generateSineWave(numSamples); // Generate placeholder signal
-
-drawSignal(controlSignal);                         // Draw initial signal
+drawSignal([]);                               // Start with an empty canvas

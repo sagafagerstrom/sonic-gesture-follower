@@ -102,6 +102,27 @@ audio {
 }
 
 
+/* Extract button */
+
+button {
+    background: var(--accent);  /* Use the global accent color */
+    color: white;               /* Set text color */
+    border: none;               /* Remove default border */
+    border-radius: 20px;        /* Round button corners */
+    padding: 12px 20px;         /* Add internal spacing */
+    cursor: pointer;            /* Indicate clickability */
+}
+
+button:hover {
+    opacity: 0.8;               /* Provide hover feedback */
+}
+
+button:disabled {
+    opacity: 0.5;               /* Show that the button is inactive */
+    cursor: default;            /* Remove the pointer cursor */
+}
+
+
 /* Control signal visualization */
 
 canvas {
