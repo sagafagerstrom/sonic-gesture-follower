@@ -44,9 +44,20 @@
 
         <!-- Interactive demonstration -->
         <section id="demo">
-            <h2>Interactive Demo</h2>
 
-            <!-- Add interactive functionality here if needed -->
+            <h2>Interactive Demo</h2> <!-- Section heading -->
+
+            <!-- Audio file selection -->
+            <input type="file" id="file-input" accept="audio/*">
+
+            <!-- Audio player with built-in playback controls -->
+            <audio id="audio-player" controls></audio>
+
+            <!-- Control signal visualization -->
+            <h3>Control Signal</h3>
+
+            <!-- Drawing surface for the control signal -->
+            <canvas id="control-signal" width="900" height="300"></canvas>
 
         </section>
 

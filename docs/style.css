@@ -70,6 +70,51 @@ audio {
 }
 
 
+/* Audio file selection */
+
+input[type="file"] {
+    display: block;             /* Place on a separate line */
+    margin: 20px 0;             /* Add vertical spacing */
+    max-width: 100%;            /* Prevent horizontal overflow */
+}
+
+input::file-selector-button {
+    background: var(--accent);  /* Use the global accent color */
+    color: white;               /* Set text color */
+    border: none;               /* Remove default border */
+    border-radius: 20px;        /* Round button corners */
+    padding: 12px 20px;         /* Add internal spacing */
+    margin-right: 12px;         /* Separate button and filename */
+    cursor: pointer;            /* Indicate clickability */
+}
+
+input::file-selector-button:hover {
+    opacity: 0.8;               /* Provide hover feedback */
+}
+
+
+/* Audio player */
+
+audio {
+    display: block;             /* Place on a separate line */
+    width: 100%;                /* Fill available width */
+    margin: 20px 0;             /* Add vertical spacing */
+}
+
+
+/* Control signal visualization */
+
+canvas {
+    display: block;             /* Place on a separate line */
+    width: 100%;                /* Adapt to container width */
+    height: auto;               /* Preserve aspect ratio */
+    background: white;          /* Set graph background */
+    border: 1px solid var(--border); /* Add thin border */
+    box-sizing: border-box;     /* Include border in width */
+    margin: 20px 0;             /* Add vertical spacing */
+}
+
+
 /* Footer */
 
 footer {
