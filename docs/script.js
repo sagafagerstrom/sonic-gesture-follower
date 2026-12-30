@@ -10,7 +10,6 @@
  *
  * Add functionality as needed.
  */
-console.log("JavaScript loaded!");
 
 // Get HTML elements
 
@@ -28,7 +27,7 @@ const numSamples = 1000;      // Number of control signal samples
 
 // Load the selected audio file
 
-function loadAudio(event) {
+function loadAudio(event) {                                    // Handle file-input changes
 
     const file = event.target.files[0];       // Get the selected file
 
@@ -50,7 +49,7 @@ function loadAudio(event) {
 
 // Generate one period of a sine wave
 
-function generateSineWave(numSamples) {
+function generateSineWave(numSamples) {                        // Build a placeholder signal
 
     const signal = [];                         // Initialize an empty array
 
@@ -72,7 +71,7 @@ function generateSineWave(numSamples) {
 
 // Draw a control signal with values in [-1, 1]
 
-function drawSignal(signal) {
+function drawSignal(signal) {                                  // Plot a signal on the canvas
 
     const width = canvas.width;                 // Get canvas width
     const height = canvas.height;               // Get canvas height

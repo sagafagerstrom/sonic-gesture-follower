@@ -1,72 +1,72 @@
 /* Global variables */
 
 :root {
-    --background: #f8f7f4;
-    --text: #222222;
-    --accent: #536b60;
-    --border: #cccccc;
+    --background: #f8f7f4;      /* Page background color */
+    --text: #222222;            /* Main text color */
+    --accent: #536b60;          /* Accent color for highlights */
+    --border: #cccccc;          /* Divider and border color */
 }
 
 
 /* Global styles */
 
 body {
-    background-color: var(--background);
-    color: var(--text);
+    background-color: var(--background); /* Apply page background */
+    color: var(--text);                  /* Apply main text color */
 
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
+    font-family: Helvetica, Arial, sans-serif; /* Body typeface */
+    font-size: 16px;                     /* Base text size */
+    line-height: 1.6;                    /* Comfortable line spacing */
 
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 30px;
+    max-width: 900px;                    /* Limit content width */
+    margin: 0 auto;                      /* Center the page */
+    padding: 0 30px;                     /* Side padding */
 }
 
 
 /* Typography */
 
 h1 {
-    font-size: 56px;
-    font-weight: 400;
-    letter-spacing: -2px;
-    line-height: 1.1;
+    font-size: 56px;                     /* Large title size */
+    font-weight: 400;                    /* Regular title weight */
+    letter-spacing: -2px;                /* Tighten title spacing */
+    line-height: 1.1;                    /* Compact title lines */
 }
 
 h2 {
-    font-size: 28px;
-    font-weight: 400;
+    font-size: 28px;                     /* Section heading size */
+    font-weight: 400;                    /* Regular heading weight */
 }
 
 p {
-    margin: 10px 0;
+    margin: 10px 0;                      /* Vertical paragraph spacing */
 }
 
 
 /* Header */
 
 header {
-    padding: 80px 0;
+    padding: 80px 0;                     /* Large space above and below title */
 }
 
 header p {
-    color: var(--accent);
+    color: var(--accent);                /* Accent color for header subtitles */
 }
 
 
 /* Content sections */
 
 section {
-    padding: 40px 0;
-    border-top: 1px solid var(--border);
+    padding: 40px 0;                     /* Vertical space inside each section */
+    border-top: 1px solid var(--border); /* Divider above each section */
 }
 
 
 /* Audio player */
 
 audio {
-    width: 100%;
-    margin-top: 20px;
+    width: 100%;                         /* Fill available width */
+    margin-top: 20px;                    /* Space above the player */
 }
 
 
@@ -118,28 +118,28 @@ canvas {
 /* Footer */
 
 footer {
-    border-top: 1px solid var(--border);
-    padding: 30px 0;
+    border-top: 1px solid var(--border); /* Divider above the footer */
+    padding: 30px 0;                     /* Vertical footer spacing */
 
-    font-size: 14px;
-    color: var(--accent);
+    font-size: 14px;                     /* Smaller footer text */
+    color: var(--accent);                /* Accent color for footer text */
 }
 
 
 /* Mobile layout */
 
-@media (max-width: 600px) {
+@media (max-width: 600px) {              /* Apply on narrow screens */
 
     h1 {
-        font-size: 40px;
+        font-size: 40px;                 /* Smaller title on mobile */
     }
 
     header {
-        padding: 40px 0;
+        padding: 40px 0;                 /* Reduce header spacing */
     }
 
     section {
-        padding: 25px 0;
+        padding: 25px 0;                 /* Reduce section spacing */
     }
 
 }

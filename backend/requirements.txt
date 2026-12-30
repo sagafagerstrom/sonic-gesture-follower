@@ -1,0 +1,7 @@
+# Python packages needed to run the control-signal extraction backend.
+numpy       # Numerical arrays used by the analysis code
+librosa     # Mel spectrogram and time-frequency analysis
+soundfile   # Read uploaded audio files
+fastapi     # API framework for the extraction backend
+uvicorn     # Server that runs the FastAPI app
+python-multipart  # Parse uploaded files in FastAPI requests
