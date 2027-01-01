@@ -29,6 +29,26 @@ const spectrogramCtx = spectrogramCanvas.getContext("2d");     // Spectrogram dr
 let audioURL = null;          // Temporary URL for the audio file
 let selectedFile = null;      // Currently loaded audio file
 let spectrogramRequestId = 0; // Ignore outdated spectrogram responses
+let lastSpectrogram = null;   // Last spectrogram drawn on the canvas
+let lastSignalTime = [];      // Last control-signal timestamps
+let lastSignal = [];          // Last control-signal values
+
+
+// Read a color from the page stylesheet
+
+function siteColor(name) {                                     // Look up a CSS color variable
+
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); // Return the current value
+
+}
+
+
+function graphFont(sizePx) {                                   // Match canvas text to the body typeface
+
+    const family = getComputedStyle(document.body).fontFamily; // Read the body font stack
+    return `${sizePx}px ${family}`;             // Build a canvas font string
+
+}
 
 
 // Load the selected audio file
@@ -190,6 +210,7 @@ function frequencyTicks(maxFrequency) {                        // Build even fre
 
 function drawSpectrogram(spectrogram) {                        // Plot a spectrogram on the canvas
 
+    lastSpectrogram = spectrogram;              // Remember the spectrogram for later redraws
     const width = spectrogramCanvas.width;      // Get canvas width
     const height = spectrogramCanvas.height;    // Get canvas height
     const left = 72;                            // Space for the y-axis label
@@ -209,7 +230,7 @@ function drawSpectrogram(spectrogram) {                        // Plot a spectro
     const maxFrequency = frequencies.length ? frequencies[frequencies.length - 1] : 1; // Highest displayed frequency
 
     spectrogramCtx.clearRect(0, 0, width, height); // Clear previous drawing
-    spectrogramCtx.fillStyle = "#000000";       // Use a dark classical spectrogram background
+    spectrogramCtx.fillStyle = siteColor("--background"); // Match the page background
     spectrogramCtx.fillRect(0, 0, width, height); // Fill the canvas
 
 
@@ -273,8 +294,8 @@ function drawSpectrogram(spectrogram) {                        // Plot a spectro
 
     // Draw axis labels
 
-    spectrogramCtx.fillStyle = "#f8f7f4";       // Use a light label color on the dark background
-    spectrogramCtx.font = "13px \"Merriweather\", Georgia, \"Times New Roman\", serif"; // Match the site typeface
+    spectrogramCtx.fillStyle = siteColor("--pink"); // Use the axis color for axis names
+    spectrogramCtx.font = graphFont(16);        // Match the body typeface and size
     spectrogramCtx.textAlign = "center";        // Center the x-axis label
     spectrogramCtx.textBaseline = "alphabetic"; // Use the default text baseline
     spectrogramCtx.fillText("Time (s)", left + plotWidth / 2, height - 12); // Draw the x-axis label
@@ -288,10 +309,10 @@ function drawSpectrogram(spectrogram) {                        // Plot a spectro
 
     // Draw light guides and tick values
 
-    spectrogramCtx.strokeStyle = "#444444";     // Use a muted guide color
-    spectrogramCtx.fillStyle = "#f8f7f4";       // Use a light color for tick values
+    spectrogramCtx.strokeStyle = siteColor("--yellow"); // Use the spectrogram yellow for guides
+    spectrogramCtx.fillStyle = siteColor("--pink"); // Use the axis color for tick values
     spectrogramCtx.lineWidth = 1;               // Use thin guide lines
-    spectrogramCtx.font = "11px \"Merriweather\", Georgia, \"Times New Roman\", serif"; // Set the tick-label font
+    spectrogramCtx.font = graphFont(14);        // Use a slightly smaller body typeface for ticks
 
     spectrogramCtx.textAlign = "right";         // Place y tick labels left of the axis
     spectrogramCtx.textBaseline = "middle";     // Vertically center y tick labels
@@ -314,7 +335,7 @@ function drawSpectrogram(spectrogram) {                        // Plot a spectro
 
     // Draw simple x and y axes
 
-    spectrogramCtx.strokeStyle = "#cccccc";     // Use a light axis color on the dark background
+    spectrogramCtx.strokeStyle = siteColor("--pink"); // Use the magma pink axis color
     spectrogramCtx.beginPath();                 // Start a new path
     spectrogramCtx.moveTo(left, top);           // Start at the top of the y-axis
     spectrogramCtx.lineTo(left, top + plotHeight); // Draw the y-axis
@@ -328,6 +349,8 @@ function drawSpectrogram(spectrogram) {                        // Plot a spectro
 
 function drawSignal(time, signal) {                            // Plot a signal on the canvas
 
+    lastSignalTime = time;                      // Remember the timestamps for later redraws
+    lastSignal = signal;                        // Remember the values for later redraws
     const width = canvas.width;                 // Get canvas width
     const height = canvas.height;               // Get canvas height
     const left = 64;                            // Space for the y-axis label
@@ -346,7 +369,7 @@ function drawSignal(time, signal) {                            // Plot a signal 
     );
 
     ctx.clearRect(0, 0, width, height);          // Clear previous drawing
-    ctx.fillStyle = "#f8f7f4";                  // Match the page background
+    ctx.fillStyle = siteColor("--background");  // Match the page background
     ctx.fillRect(0, 0, width, height);          // Fill the canvas
 
 
@@ -363,8 +386,8 @@ function drawSignal(time, signal) {                            // Plot a signal 
 
     // Draw axis labels
 
-    ctx.fillStyle = "#536b60";                  // Use the site accent color
-    ctx.font = "13px \"Merriweather\", Georgia, \"Times New Roman\", serif"; // Match the site typeface
+    ctx.fillStyle = siteColor("--pink");        // Use the axis color for axis names
+    ctx.font = graphFont(16);                   // Match the body typeface and size
     ctx.textAlign = "center";                   // Center the x-axis label
     ctx.textBaseline = "alphabetic";            // Use the default text baseline
     ctx.fillText("Time (s)", left + plotWidth / 2, height - 12); // Draw the x-axis label
@@ -378,10 +401,10 @@ function drawSignal(time, signal) {                            // Plot a signal 
 
     // Draw light guides and tick values
 
-    ctx.strokeStyle = "#e4e1db";                // Use a soft guide color
-    ctx.fillStyle = "#536b60";                  // Use the accent color for tick values
+    ctx.strokeStyle = siteColor("--yellow");    // Use the spectrogram yellow for guides
+    ctx.fillStyle = siteColor("--pink");        // Use the axis color for tick values
     ctx.lineWidth = 1;                          // Use thin guide lines
-    ctx.font = "11px \"Merriweather\", Georgia, \"Times New Roman\", serif"; // Set the tick-label font
+    ctx.font = graphFont(14);                   // Use a slightly smaller body typeface for ticks
 
     const yTicks = [0, 0.25, 0.5, 0.75, 1];     // Control-value tick positions
     ctx.textAlign = "right";                    // Place y tick labels left of the axis
@@ -413,7 +436,7 @@ function drawSignal(time, signal) {                            // Plot a signal 
 
     // Draw simple x and y axes
 
-    ctx.strokeStyle = "#cccccc";                // Match the site border color
+    ctx.strokeStyle = siteColor("--pink");      // Use the magma pink axis color
     ctx.beginPath();                            // Start a new path
     ctx.moveTo(left, top);                      // Start at the top of the y-axis
     ctx.lineTo(left, top + plotHeight);         // Draw the y-axis
@@ -429,7 +452,7 @@ function drawSignal(time, signal) {                            // Plot a signal 
     // Draw control signal
 
     ctx.beginPath();                            // Start a new path
-    ctx.strokeStyle = "#536b60";                // Use the site accent color
+    ctx.strokeStyle = siteColor("--accent");    // Keep the control signal in one color
     ctx.lineWidth = 2;                          // Use a clear trajectory line
 
     let drawing = false;                        // Track whether a line is currently open
@@ -461,7 +484,7 @@ function drawSignal(time, signal) {                            // Plot a signal 
 
     // Draw sample markers
 
-    ctx.fillStyle = "#536b60";                  // Use the same accent color for markers
+    ctx.fillStyle = siteColor("--accent");      // Use the same single color for markers
 
     for (let i = 0; i < signal.length; i++) {   // Iterate over signal values
 
@@ -491,3 +514,8 @@ extractButton.addEventListener("click", extractControlSignal); // Extract the co
 
 drawSpectrogram(null);                        // Start with an empty spectrogram
 drawSignal([], []);                           // Start with an empty labeled plot
+
+document.fonts.ready.then(() => {             // Redraw after the body font has loaded
+    drawSpectrogram(lastSpectrogram);         // Refresh spectrogram labels in the body font
+    drawSignal(lastSignalTime, lastSignal);   // Refresh control-signal labels in the body font
+});

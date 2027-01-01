@@ -1,14 +1,23 @@
 /* Global variables */
 
 :root {
-    --background: #f8f7f4;      /* Page background color */
-    --text: #222222;            /* Main text color */
-    --accent: #536b60;          /* Accent color for highlights */
-    --border: #cccccc;          /* Divider and border color */
+    --background: #000004;      /* Same quiet spectrogram color as the graph backgrounds */
+    --text: #f6efe0;            /* Light text for the dark page */
+    --accent: #e82234;          /* Red accent for buttons and hover */
+    --glow: #ff5c54;            /* Inner hover glow */
+    --glow-soft: #ff7c70;       /* Outer hover glow */
+    --magenta: #8c2981;         /* Magma magenta for secondary accents */
+    --pink: #de4968;            /* Magma pink for labels and meta text */
+    --yellow: #f2c3a3;          /* Magma yellow-orange sampled from the spectrogram scale */
+    --border: #f2c3a3;          /* Divider color sampled from the spectrogram scale */
 }
 
 
 /* Global styles */
+
+html {
+    background-color: var(--background); /* Fill the area outside the content column */
+}
 
 body {
     background-color: var(--background); /* Apply page background */
@@ -57,7 +66,7 @@ header {
 }
 
 header p {
-    color: var(--accent);                /* Accent color for header subtitles */
+    color: var(--pink);                  /* Magma pink for header subtitles */
     font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Meta typeface */
 }
 
@@ -73,7 +82,8 @@ section {
 /* Audio player */
 
 audio {
-    width: 100%;                         /* Fill available width */
+    width: 100%;                         /* Use the available width up to the player limit */
+    max-width: 480px;                    /* Keep the player at a reasonable length */
     margin-top: 20px;                    /* Space above the player */
 }
 
@@ -83,12 +93,14 @@ audio {
 input[type="file"] {
     display: block;             /* Place on a separate line */
     margin: 20px 0;             /* Add vertical spacing */
+    padding: 20px;              /* Leave room for the hover glow on every side */
     max-width: 100%;            /* Prevent horizontal overflow */
+    color: var(--text);         /* Keep the filename readable on the dark page */
     font-family: Merriweather, Georgia, "Times New Roman", serif; /* Body typeface */
 }
 
 input::file-selector-button {
-    background: var(--accent);  /* Use the global accent color */
+    background: var(--accent);  /* Use the red accent color */
     color: white;               /* Set text color */
     border: none;               /* Remove default border */
     border-radius: 20px;        /* Round button corners */
@@ -99,7 +111,8 @@ input::file-selector-button {
 }
 
 input::file-selector-button:hover {
-    opacity: 0.8;               /* Provide hover feedback */
+    background: var(--glow);    /* Brighten the red on hover */
+    box-shadow: 0 0 8px var(--glow), 0 0 18px var(--glow-soft); /* Add the red hover glow */
 }
 
 
@@ -107,15 +120,17 @@ input::file-selector-button:hover {
 
 audio {
     display: block;             /* Place on a separate line */
-    width: 100%;                /* Fill available width */
+    width: 100%;                /* Use the available width up to the player limit */
+    max-width: 480px;           /* Keep the player at a reasonable length */
     margin: 20px 0;             /* Add vertical spacing */
+    color-scheme: dark;         /* Match the native player to the dark page */
 }
 
 
 /* Extract button */
 
 button {
-    background: var(--accent);  /* Use the global accent color */
+    background: var(--accent);  /* Use the red accent color */
     color: white;               /* Set text color */
     border: none;               /* Remove default border */
     border-radius: 20px;        /* Round button corners */
@@ -125,12 +140,14 @@ button {
 }
 
 button:hover {
-    opacity: 0.8;               /* Provide hover feedback */
+    background: var(--glow);    /* Brighten the red on hover */
+    box-shadow: 0 0 8px var(--glow), 0 0 18px var(--glow-soft); /* Add the red hover glow */
 }
 
 button:disabled {
     opacity: 0.5;               /* Show that the button is inactive */
     cursor: default;            /* Remove the pointer cursor */
+    box-shadow: none;           /* Hide the hover glow while inactive */
 }
 
 
@@ -141,13 +158,11 @@ canvas {
     width: 100%;                /* Adapt to container width */
     height: auto;               /* Preserve aspect ratio */
     background: var(--background); /* Match the page background */
-    border: 1px solid var(--border); /* Add thin border */
-    box-sizing: border-box;     /* Include border in width */
     margin: 20px 0;             /* Add vertical spacing */
 }
 
 #spectrogram {
-    background: #000000;        /* Use a dark classical spectrogram background */
+    background: var(--background); /* Match the page background */
 }
 
 
@@ -158,7 +173,7 @@ footer {
     padding: 30px 0;                     /* Vertical footer spacing */
 
     font-size: 14px;                     /* Smaller footer text */
-    color: var(--accent);                /* Accent color for footer text */
+    color: var(--pink);                  /* Magma pink for footer text */
     font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Meta typeface */
 }
 
