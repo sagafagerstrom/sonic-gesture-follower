@@ -14,7 +14,7 @@ body {
     background-color: var(--background); /* Apply page background */
     color: var(--text);                  /* Apply main text color */
 
-    font-family: Helvetica, Arial, sans-serif; /* Body typeface */
+    font-family: Merriweather, Georgia, "Times New Roman", serif; /* Body typeface */
     font-size: 16px;                     /* Base text size */
     line-height: 1.6;                    /* Comfortable line spacing */
 
@@ -27,6 +27,7 @@ body {
 /* Typography */
 
 h1 {
+    font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Big heading typeface */
     font-size: 56px;                     /* Large title size */
     font-weight: 400;                    /* Regular title weight */
     letter-spacing: -2px;                /* Tighten title spacing */
@@ -34,8 +35,14 @@ h1 {
 }
 
 h2 {
+    font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Subheading typeface */
     font-size: 28px;                     /* Section heading size */
     font-weight: 400;                    /* Regular heading weight */
+}
+
+h3 {
+    font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Subheading typeface */
+    font-weight: 400;                    /* Regular graph heading weight */
 }
 
 p {
@@ -51,6 +58,7 @@ header {
 
 header p {
     color: var(--accent);                /* Accent color for header subtitles */
+    font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Meta typeface */
 }
 
 
@@ -76,6 +84,7 @@ input[type="file"] {
     display: block;             /* Place on a separate line */
     margin: 20px 0;             /* Add vertical spacing */
     max-width: 100%;            /* Prevent horizontal overflow */
+    font-family: Merriweather, Georgia, "Times New Roman", serif; /* Body typeface */
 }
 
 input::file-selector-button {
@@ -86,6 +95,7 @@ input::file-selector-button {
     padding: 12px 20px;         /* Add internal spacing */
     margin-right: 12px;         /* Separate button and filename */
     cursor: pointer;            /* Indicate clickability */
+    font-family: Merriweather, Georgia, "Times New Roman", serif; /* Body typeface */
 }
 
 input::file-selector-button:hover {
@@ -111,6 +121,7 @@ button {
     border-radius: 20px;        /* Round button corners */
     padding: 12px 20px;         /* Add internal spacing */
     cursor: pointer;            /* Indicate clickability */
+    font-family: Merriweather, Georgia, "Times New Roman", serif; /* Body typeface */
 }
 
 button:hover {
@@ -135,6 +146,10 @@ canvas {
     margin: 20px 0;             /* Add vertical spacing */
 }
 
+#spectrogram {
+    background: #000000;        /* Use a dark classical spectrogram background */
+}
+
 
 /* Footer */
 
@@ -144,6 +159,7 @@ footer {
 
     font-size: 14px;                     /* Smaller footer text */
     color: var(--accent);                /* Accent color for footer text */
+    font-family: "Merriweather Sans", Helvetica, Arial, sans-serif; /* Meta typeface */
 }
 
 

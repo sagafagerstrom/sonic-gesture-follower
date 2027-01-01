@@ -8,6 +8,11 @@
 
     <title>Capstone Project</title> <!-- Browser tab title -->
 
+    <!-- Load Merriweather Sans and Merriweather from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Connect early to the font CSS host -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Connect early to the font file host -->
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400&family=Merriweather+Sans:wght@400&display=swap" rel="stylesheet"> <!-- Heading, meta, and body fonts -->
+
     <!-- Load stylesheet and JavaScript -->
     <link rel="stylesheet" href="style.css"> <!-- Page styles -->
     <script src="script.js" defer></script> <!-- Page behavior, loaded after HTML -->
@@ -52,6 +57,15 @@
 
             <!-- Audio player with built-in playback controls -->
             <audio id="audio-player" controls></audio> <!-- Play the selected file -->
+
+            <!-- Spectrogram visualization -->
+            <h3>Spectrogram</h3> <!-- Graph heading -->
+
+            <!-- Status text for spectrogram loading -->
+            <p id="spectrogram-status">Load an audio file to display its spectrogram.</p> <!-- Spectrogram status message -->
+
+            <!-- Drawing surface for the spectrogram -->
+            <canvas id="spectrogram" width="900" height="360"></canvas> <!-- Spectrogram plot area -->
 
             <!-- Extract the control signal from the loaded file -->
             <button type="button" id="extract-button">Extract control signal</button> <!-- Send the file to the backend -->
